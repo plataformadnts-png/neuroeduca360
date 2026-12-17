@@ -76,6 +76,28 @@ h1,h2,h3,b.m,.m{font-family:Montserrat,sans-serif;letter-spacing:-.01em}
 .cert{background:#fff;color:#141A2E;border-radius:16px;padding:18px;margin-top:12px;position:relative;overflow:hidden}
 .cert b{font-family:Montserrat;color:#0B2E6B;font-size:16px}.cert small{color:#5B6478;font-size:12.5px;display:block;margin-top:4px}.cert img{position:absolute;right:-20px;bottom:-24px;width:110px;opacity:.08;filter:brightness(0)}
 .ach{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.ach div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center}.ach b{font-family:Montserrat;font-size:22px;display:block}.ach small{font-size:11.5px;color:var(--mist)}
+
+.fab{position:fixed;right:max(16px,calc(50% - 224px));bottom:calc(92px + env(safe-area-inset-bottom));width:64px;height:64px;border-radius:50%;border:3px solid #fff;padding:0;background:#EAF1FF;box-shadow:0 10px 28px rgba(0,0,0,.4);cursor:pointer;z-index:30;overflow:visible}
+.fab img{width:100%;height:100%;border-radius:50%}
+.fab i{position:absolute;right:-2px;top:-2px;width:16px;height:16px;border-radius:50%;background:var(--coral);border:2px solid #071A3D}
+.ask{display:flex;gap:14px;align-items:center;background:#EAF1FF;color:#0B2E6B;border-radius:18px;padding:12px 16px 12px 8px;margin-top:12px;cursor:pointer;overflow:hidden;position:relative}
+.ask img{width:86px;height:98px;object-fit:contain;margin:-6px 0 -20px}
+.ask b{font-family:Montserrat;font-size:16px;display:block}.ask small{font-size:13px;color:#4A5568}
+#chat>div{height:88vh;display:flex;flex-direction:column;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.ch{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ch img{width:46px;height:46px;border-radius:50%}.ch b{font-family:Montserrat;font-size:17px;display:block}.ch small{font-size:12px;color:var(--ok)}
+.ch button{margin-left:auto;background:rgba(255,255,255,.08);border:0;color:#fff;width:36px;height:36px;border-radius:50%;font-size:18px;cursor:pointer}
+.msgs{flex:1;overflow-y:auto;padding:16px 0;display:flex;flex-direction:column;gap:10px}
+.m{max-width:84%;padding:12px 14px;border-radius:18px;font-size:14.5px;line-height:1.5;animation:in .2s ease}
+.m.n{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.m.u{background:var(--blue);border-bottom-right-radius:6px;align-self:flex-end}
+.m.n a{color:var(--sky);font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;margin-top:6px}
+.typing{display:flex;gap:4px;padding:14px}.typing i{width:7px;height:7px;border-radius:50%;background:var(--sky);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes bl{50%{opacity:.25}}
+.qr{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}.qr::-webkit-scrollbar{display:none}
+.qr button{flex:none;background:rgba(30,107,255,.16);color:#fff;border:1px solid rgba(127,176,255,.35);border-radius:20px;padding:9px 14px;font:500 13px Inter;cursor:pointer}
+.cin{display:flex;gap:8px}.cin input{flex:1;background:#071A3D;border:1px solid var(--line);color:#fff;border-radius:24px;padding:13px 16px;font:15px Inter}.cin input:focus{outline:2px solid var(--blue)}
+.cin button{width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer}
 </style></head><body>
 
 <!-- INICIO -->
@@ -85,6 +107,7 @@ h1,h2,h3,b.m,.m{font-family:Montserrat,sans-serif;letter-spacing:-.01em}
 <div class="hero" data-open="aula"><img src="p2.jpg" alt=""><div class="t"><span class="chip">Continue de onde parou</span><h3>Autismo na sala de aula</h3><p>Módulo 3 · Rotina visual e previsibilidade</p><div class="bar"><i style="width:68%"></i></div></div></div>
 <div class="row"><button class="btn" data-open="aula"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Continuar</button><button class="btn g" data-tab="trilhas">Trilhas</button></div>
 <div class="card sos" data-tab="apoio"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Crise em sala?</b><small>Protocolo passo a passo e números de emergência</small></div><svg class="ic go" viewBox="0 0 24 24" style="margin-left:auto;color:#fff"><path d="M9 6l6 6-6 6"/></svg></div>
+<div class="ask" data-chat><img src="neuro.png" alt=""><div><b>Pergunte ao Neuro</b><small>Dúvidas de sala, sugestões de aula e o caminho certo em uma emergência.</small></div></div>
 <div class="sh"><h2>Suas trilhas</h2><a data-tab="trilhas">Ver todas</a></div>
 <div class="rail" id="railHome"></div>
 <div class="sh"><h2>Do Observatório</h2><a data-tab="obs">Abrir</a></div>
@@ -165,6 +188,14 @@ h1,h2,h3,b.m,.m{font-family:Montserrat,sans-serif;letter-spacing:-.01em}
 <!-- GUIA SHEET -->
 <div class="sheet" id="guia"><div><div class="grab"></div><div id="guiaBody"></div><button class="btn g" data-close style="margin-top:18px">Fechar</button></div></div>
 
+
+<button class="fab" data-chat aria-label="Conversar com o Neuro"><img src="neuro_av.png" alt=""><i></i></button>
+<div class="sheet" id="chat"><div><div class="grab"></div>
+<div class="ch"><img src="neuro_av.png" alt=""><div><b>Neuro</b><small>● Assistente da NeuroEduca 360</small></div><button data-close aria-label="Fechar">×</button></div>
+<div class="msgs" id="msgs" aria-live="polite"></div>
+<div class="qr" id="qr"></div>
+<form class="cin" id="cf"><input id="ci" placeholder="Pergunte ao Neuro" aria-label="Mensagem para o Neuro" autocomplete="off"><button aria-label="Enviar"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+</div></div>
 <nav class="tabs"><div>
 <button class="on" data-tab="inicio"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
 <button data-tab="trilhas"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Trilhas</button>
@@ -196,4 +227,35 @@ document.addEventListener('click',e=>{const t=e.target;
 function ctShow(v){if(v){ctc.style.display='flex';ctc.href='tel:'+v.replace(/\D/g,'');ctn.value=v}}
 try{ctShow(localStorage.getItem('ne_ct'))}catch(e){}
 cts.onclick=()=>{const v=ctn.value.trim();if(!v)return;try{localStorage.setItem('ne_ct',v)}catch(e){}ctShow(v);cts.textContent='Salvo'};
+
+const QR=['Aluno em crise agora','Números de emergência','Adaptar uma atividade','Conversa com a família','Qual trilha começar?'];
+const R=[
+ [/cris|surto|grit|chor|agress|bat|desreg|meltdown/i,'Vamos por partes, com calma. <b>1.</b> Garanta a segurança. <b>2.</b> Reduza barulho e luz. <b>3.</b> Fale pouco e devagar. <b>4.</b> Espere passar, sem cobrar. <b>5.</b> Registre e avise a coordenação.<br>Se houver risco à vida, ligue <b>192</b>.<br><a data-go="apoio">Abrir o protocolo completo ›</a>'],
+ [/emerg|n[uú]mero|ligar|samu|telefone|socorro|conselho/i,'SAMU <b>192</b> · Bombeiros <b>193</b> · Polícia <b>190</b> · Direitos Humanos <b>100</b> · CVV <b>188</b> · Central da Mulher <b>180</b>.<br>O Conselho Tutelar você salva na aba Apoio.<br><a data-go="apoio">Ver números e ligar ›</a>'],
+ [/viol[eê]ncia|abus|maus.trat|marca|machuc/i,'Isso é sério e você não está sozinha. Avise a direção e o Conselho Tutelar. A denúncia pelo <b>Disque 100</b> é gratuita e anônima. Se a violência estiver acontecendo agora, ligue <b>190</b>.<br><a data-guia-go="3">Quando acionar a rede de proteção ›</a>'],
+ [/adapt|atividade|prova|tarefa|exerc/i,'Em 5 minutos: divida a tarefa em partes numeradas, troque texto longo por imagem e palavra-chave, mostre um exemplo pronto e combine o tempo num relógio visível.<br><a data-guia-go="1">Ver o guia completo ›</a>'],
+ [/fam[ií]lia|pais|m[aã]e|pai|respons/i,'Comece pelo que o aluno faz bem, descreva fatos sem rótulos e pergunte o que funciona em casa. Lembre: a escola não diagnostica, orienta a buscar avaliação.<br><a data-guia-go="2">Guia da conversa com a família ›</a>'],
+ [/sensor|barulho|ouvido|luz|toque/i,'Tapar os ouvidos, balançar o corpo, irritação com barulho ou fuga da sala são sinais de sobrecarga. Com dois ou mais, ofereça uma pausa antes da crise.<br><a data-guia-go="0">Sinais de sobrecarga ›</a>'],
+ [/trilha|curso|come[cç]|aula|estudar|certific/i,'Se é seu primeiro contato, comece por <b>Autismo na sala de aula</b>: 19 aulas curtas e certificado de 40h. Você já está em 68%!<br><a data-go="trilhas">Ver todas as trilhas ›</a>'],
+ [/tdah|aten[cç][aã]o|hiperativ/i,'Para TDAH: pausas ativas a cada 15 minutos, instruções uma de cada vez e o aluno sentado longe da porta e da janela. A trilha <b>TDAH: atenção e rotina</b> aprofunda isso.<br><a data-go="trilhas">Abrir a trilha ›</a>'],
+ [/dislex|leitura|alfabet/i,'Na dislexia, leia o enunciado em voz alta, dê mais tempo e avalie o conteúdo, não a ortografia. Veja a trilha <b>Dislexia e alfabetização</b>.<br><a data-go="trilhas">Abrir a trilha ›</a>'],
+ [/diagn|laudo|[eé] autis|tem autismo|tem tdah/i,'Eu não faço diagnóstico, e a escola também não. O que dá para fazer é registrar o que você observa e orientar a família a procurar um profissional de saúde.<br><a data-guia-go="2">Como conversar com a família ›</a>'],
+ [/dado|pesquisa|estat|quant|observat/i,'No Brasil, o Censo 2022 do IBGE contou 2,4 milhões de pessoas com diagnóstico de autismo. Nos EUA, o CDC estima 1 em cada 31 crianças de 8 anos.<br><a data-go="obs">Abrir o Observatório ›</a>'],
+ [/oi|ol[aá]|bom dia|boa tarde|boa noite|e a[ií]/i,'Oi, Carla! Que bom te ver por aqui. Em que posso te ajudar hoje?'],
+ [/obrigad|valeu/i,'Imagina! Conte comigo sempre que precisar. 💙']
+];
+function add(h,who){const d=document.createElement('div');d.className='m '+who;d.innerHTML=h;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function reply(q){const t=document.createElement('div');t.className='m n typing';t.innerHTML='<i></i><i></i><i></i>';msgs.appendChild(t);msgs.scrollTop=msgs.scrollHeight;
+ setTimeout(()=>{t.remove();const r=R.find(x=>x[0].test(q));add(r?r[1]:'Ainda estou aprendendo sobre isso. Posso te ajudar com crises em sala, números de emergência, adaptação de atividades, conversa com a família ou escolher uma trilha.','n')},700)}
+function ask(q){if(!q.trim())return;add(q.replace(/</g,'&lt;'),'u');reply(q)}
+qr.innerHTML=QR.map(q=>`<button type="button">${q}</button>`).join('');
+qr.onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
+cf.onsubmit=e=>{e.preventDefault();ask(ci.value);ci.value=''};
+let greeted=false;
+function openChat(){sheet('chat',true);if(!greeted){greeted=true;add('Oi, Carla! Eu sou o Neuro, seu colega aqui na NeuroEduca 360. Posso te ajudar com dúvidas de sala, sugerir aulas e te levar rápido ao protocolo de crise. Por onde começamos?','n')}setTimeout(()=>ci.focus(),300)}
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-chat]')){openChat();return}
+ const g=e.target.closest('#msgs [data-go]'); if(g){sheet('chat',false);tab(g.dataset.go);return}
+ const gg=e.target.closest('#msgs [data-guia-go]'); if(gg){sheet('chat',false);tab('obs');setTimeout(()=>document.querySelector(`[data-guia="${gg.dataset.guiaGo}"]`).click(),50)}
+},true);
 </script></body></html>
