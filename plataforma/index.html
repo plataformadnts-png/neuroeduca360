@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NeuroEduca 360 · Plataforma</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#071A3D;--navy:#0B2E6B;--blue:#1E6BFF;--sky:#7FB0FF;--mist:#C9D6F2;--coral:#FF6B4A;--line:rgba(255,255,255,.1)}
+body{font-family:Inter,sans-serif;background:var(--bg);color:#fff;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.m{font-family:Montserrat,sans-serif;letter-spacing:-.01em}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+nav{position:fixed;left:0;top:0;bottom:0;width:232px;background:#061532;border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;z-index:10}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 30px;font-family:Montserrat;font-weight:600;font-size:17px}.brand img{width:34px}.brand span{font-weight:400;color:var(--sky)}
+nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--mist);font-size:15px;font-weight:500;text-decoration:none;cursor:pointer}
+nav a:hover{background:rgba(255,255,255,.05);color:#fff}
+nav a.on{background:rgba(30,107,255,.16);color:#fff}
+nav .sp{flex:1}
+.me{display:flex;align-items:center;gap:10px;padding:12px;border-top:1px solid var(--line)}
+.av{width:36px;height:36px;border-radius:50%;background:#FFE3DC;color:#B4432A;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none}
+.me b{font-size:14px;display:block}.me small{font-size:12px;color:var(--sky)}
+main{margin-left:232px;min-height:100vh}
+.view{display:none}.view.on{display:block}
+/* hero */
+.hero{position:relative;height:520px;overflow:hidden}
+.hero>img{position:absolute;right:0;top:0;height:100%;width:72%;object-fit:cover;object-position:center 12%}
+.hero .fd{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 30%,rgba(7,26,61,.7) 50%,rgba(7,26,61,0) 74%),linear-gradient(0deg,var(--bg) 0,rgba(7,26,61,0) 35%)}
+.hero .sym{position:absolute;left:-120px;top:-110px;width:620px;opacity:.06}
+.hero .t{position:absolute;left:56px;top:96px;max-width:560px}
+.chip{display:inline-block;font-size:13px;font-weight:600;color:var(--sky);background:rgba(30,107,255,.16);border-radius:6px;padding:5px 10px}
+.hero h1{font-weight:600;font-size:54px;line-height:1.04;margin-top:18px}.hero h1 span{font-weight:300;color:var(--mist);display:block}
+.k{width:56px;height:4px;border-radius:2px;background:var(--coral);margin-top:20px}
+.hero p{color:var(--mist);font-size:17px;line-height:1.55;margin-top:16px}
+.prog{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:14px;color:var(--mist)}.bar{width:240px;height:6px;border-radius:3px;background:rgba(255,255,255,.14)}.bar i{display:block;height:100%;border-radius:3px;background:#fff}
+.acts{display:flex;gap:12px;margin-top:26px}
+.btn{font-family:Montserrat;font-weight:600;font-size:15px;padding:14px 24px;border-radius:10px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#fff;background:var(--blue)}
+.btn.g{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.btn:hover{filter:brightness(1.08)}
+/* rails */
+section.r{padding:10px 56px 30px}
+.rh{display:flex;align-items:baseline;justify-content:space-between}
+.rh h2{font-weight:600;font-size:22px}.rh a{font-size:14px;color:var(--sky);font-weight:600;cursor:pointer}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:200px;gap:16px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none}
+.cv{height:310px;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;transition:transform .2s}
+.cv:hover{transform:translateY(-4px)}
+.cv img{width:100%;height:100%;object-fit:cover;object-position:center 10%}
+.cv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,61,0) 38%,rgba(7,26,61,.95) 82%)}
+.cv .tx{position:absolute;left:16px;right:16px;bottom:16px;z-index:2}.cv small{font-size:12px;color:var(--sky);font-weight:600}
+.cv b{display:block;font-family:Montserrat;font-weight:600;font-size:19px;line-height:1.1;margin-top:4px}.cv b span{font-weight:300;display:block;font-size:15px;color:var(--mist)}
+.cv .pb{height:3px;background:rgba(255,255,255,.2);margin-top:10px;border-radius:2px}.cv .pb i{display:block;height:100%;background:var(--blue);border-radius:2px}
+.cv .lk{position:absolute;top:12px;right:12px;z-index:3;background:rgba(7,26,61,.7);border-radius:20px;padding:4px 9px;font-size:11px;color:var(--mist)}
+.wide{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:18px}
+.ep{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer}
+.ep:hover{background:rgba(255,255,255,.07)}
+.ep .th{width:120px;height:72px;border-radius:9px;overflow:hidden;position:relative;flex:none}.ep .th img{width:100%;height:100%;object-fit:cover;object-position:center 15%}
+.ep .th i{position:absolute;inset:0;display:grid;place-items:center;background:rgba(7,26,61,.35)}
+.ep b{font-size:15px;display:block}.ep small{font-size:13px;color:var(--mist)}
+.live{display:flex;gap:16px;align-items:center;background:var(--navy);border-radius:16px;padding:18px 20px}
+.dt{width:62px;text-align:center;border-radius:12px;background:rgba(255,255,255,.08);padding:9px 0}.dt b{display:block;font-family:Montserrat;font-size:24px}.dt small{font-size:11px;font-weight:600;color:var(--sky)}
+/* aula */
+.aula{display:grid;grid-template-columns:1fr 360px;gap:24px;padding:28px 40px}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--mist);font-size:14px;cursor:pointer;margin-bottom:16px}
+.player{aspect-ratio:16/9;border-radius:16px;overflow:hidden;position:relative;background:#000}
+.player img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.player .ctr{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(0deg,rgba(0,0,0,.75),rgba(0,0,0,0));display:flex;align-items:center;gap:16px;font-size:13px}
+.player .tl{flex:1;height:4px;background:rgba(255,255,255,.25);border-radius:2px}.player .tl i{display:block;width:38%;height:100%;background:var(--blue);border-radius:2px}
+.player .pl{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--navy);cursor:pointer}
+.aula h1{font-weight:600;font-size:30px;margin-top:20px}.aula .meta{color:var(--mist);margin-top:6px;font-size:15px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-top:22px}.tabs span{padding:12px 0;font-size:15px;color:var(--mist);cursor:pointer}.tabs span.on{color:#fff;border-bottom:2px solid var(--coral)}
+.desc{color:var(--mist);line-height:1.65;margin-top:18px;max-width:760px}
+.side{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:18px;align-self:start}
+.side h3{font-size:17px;font-weight:600}.side .sm{font-size:13px;color:var(--mist);margin-top:4px}
+.ls{margin-top:14px;display:flex;flex-direction:column;gap:4px}
+.li{display:flex;gap:12px;align-items:center;padding:11px 10px;border-radius:10px;font-size:14px;cursor:pointer}
+.li:hover{background:rgba(255,255,255,.05)}.li.cur{background:rgba(30,107,255,.18)}
+.li .s{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12px;font-weight:600;border:1.5px solid rgba(255,255,255,.3)}
+.li.done .s{background:#16A34A;border-color:#16A34A}.li.cur .s{background:var(--blue);border-color:var(--blue)}
+.li em{margin-left:auto;font-style:normal;font-size:12px;color:var(--sky)}
+.dl{margin-top:16px;width:100%;justify-content:center}
+/* certificados */
+.pg{padding:40px 56px}.pg h1{font-weight:600;font-size:36px}.pg>p{color:var(--mist);margin-top:8px}
+.certs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:28px}
+.cert{background:#fff;color:#141A2E;border-radius:16px;padding:30px;position:relative;overflow:hidden}
+.cert .wm{position:absolute;right:-50px;bottom:-60px;width:260px;opacity:.07}
+.cert .hd{display:flex;align-items:center;gap:10px;font-family:Montserrat;font-weight:600;color:var(--navy)}.cert .hd img{width:32px}.cert .hd span{font-weight:400;color:var(--blue)}
+.cert h3{font-size:26px;font-weight:600;color:var(--navy);margin-top:22px}.cert .k{margin-top:12px}
+.cert p{color:#5B6478;font-size:14px;margin-top:12px;line-height:1.5}
+.cert .ft{display:flex;justify-content:space-between;align-items:center;margin-top:22px;font-size:13px;color:#5B6478}
+.cert .btn{font-size:13px;padding:10px 16px}
+.lock{background:rgba(255,255,255,.04);color:#fff;border:1px dashed rgba(255,255,255,.2)}.lock h3{color:#fff}.lock p{color:var(--mist)}
+@media(max-width:900px){nav{display:none}main{margin-left:0}.hero>img{width:100%;opacity:.45}.wide,.certs,.aula{grid-template-columns:1fr}section.r,.pg{padding-left:20px;padding-right:20px}.hero .t{left:20px;right:20px}.hero h1{font-size:38px}}
+</style></head><body>
+<nav>
+<div class="brand"><img src="sym_line_white.png" alt="">NeuroEduca <span>360</span></div>
+<a class="on" data-v="inicio"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+<a data-v="aula"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Minhas trilhas</a>
+<a data-v="inicio" data-s="vivo"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Aulas ao vivo</a>
+<a data-v="inicio"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/></svg>Comunidade</a>
+<a data-v="certs"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 7 5-3 5 3-1.5-7"/></svg>Certificados</a>
+<a data-v="inicio"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg>Biblioteca</a>
+<div class="sp"></div>
+<div class="me"><span class="av">CS</span><div><b>Carla Souza</b><small>Professora · Plano anual</small></div></div>
+</nav>
+<main>
+<div class="view on" id="inicio">
+<div class="hero"><img src="profs1.jpg" alt="Especialistas da NeuroEduca 360"><img class="sym" src="sym_line_white.png" alt=""><div class="fd"></div>
+<div class="t"><span class="chip">Continue de onde parou</span><h1>Autismo na<span>sala de aula</span></h1><div class="k"></div>
+<p>Módulo 3, aula 4: rotina visual e previsibilidade. Faltam 2 aulas para concluir o módulo.</p>
+<div class="prog"><div class="bar"><i style="width:68%"></i></div>68% da trilha</div>
+<div class="acts"><button class="btn" data-go="aula"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Continuar aula</button><button class="btn g" data-go="aula">Ver módulos</button></div></div></div>
+<section class="r"><div class="rh"><h2>Trilhas de formação</h2><a>Ver todas</a></div><div class="rail" id="trilhas"></div></section>
+<section class="r"><div class="rh"><h2>Continue assistindo</h2></div><div class="wide">
+<div class="ep" data-go="aula"><div class="th"><img src="p2.jpg" alt=""><i><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></i></div><div><b>Rotina visual em sala</b><small>Autismo · 12 min restantes</small></div></div>
+<div class="ep" data-go="aula"><div class="th"><img src="p3.jpg" alt=""><i><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></i></div><div><b>Pausas ativas e atenção</b><small>TDAH · 8 min restantes</small></div></div>
+<div class="ep" data-go="aula"><div class="th"><img src="p6.jpg" alt=""><i><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#fff"/></svg></i></div><div><b>Pranchas de comunicação</b><small>CAA · 15 min restantes</small></div></div>
+</div></section>
+<section class="r" id="vivo"><div class="rh"><h2>Próximas aulas ao vivo</h2></div><div class="wide">
+<div class="live"><div class="dt"><small>QUI</small><b>19</b></div><div><b>Estratégias inclusivas na alfabetização</b><br><small style="color:var(--mist)">19h00 · Dra. Ana Lima</small></div></div>
+<div class="live"><div class="dt"><small>TER</small><b>24</b></div><div><b>Conversa com famílias: como começar</b><br><small style="color:var(--mist)">20h00 · Prof. Rafael Costa</small></div></div>
+<div class="live"><div class="dt"><small>SEX</small><b>27</b></div><div><b>Plantão de dúvidas: avaliação inclusiva</b><br><small style="color:var(--mist)">18h30 · Equipe pedagógica</small></div></div>
+</div></section>
+</div>
+<div class="view" id="aula"><div class="aula"><div>
+<span class="back" data-go="inicio">‹ Voltar para o início</span>
+<div class="player"><img src="aula_video.jpg" alt="Aula com a professora"><span class="pl"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span><div class="ctr"><span>07:42</span><div class="tl"><i></i></div><span>19:30</span></div></div>
+<h1>Rotina visual e previsibilidade em sala</h1><p class="meta">Autismo na sala de aula · Módulo 3, aula 4 · com Profa. Helena Martins</p>
+<div class="tabs"><span class="on">Visão geral</span><span>Materiais</span><span>Comentários</span><span>Quiz</span></div>
+<p class="desc">Como montar um quadro de rotina com a turma, quando antecipar mudanças e que apoios visuais usar para reduzir crises nas transições. Ao final, você baixa o modelo de quadro pronto para imprimir.</p>
+</div>
+<aside class="side"><h3>Módulo 3 · Organização da sala</h3><p class="sm">6 aulas · 1h40</p><div class="ls">
+<div class="li done"><span class="s">✓</span>Ambiente e estímulos<em>14 min</em></div>
+<div class="li done"><span class="s">✓</span>Combinados da turma<em>16 min</em></div>
+<div class="li done"><span class="s">✓</span>Transições sem crise<em>18 min</em></div>
+<div class="li cur"><span class="s">4</span>Rotina visual e previsibilidade<em>19 min</em></div>
+<div class="li"><span class="s">5</span>Cantinho da calma<em>15 min</em></div>
+<div class="li"><span class="s">6</span>Estudo de caso<em>20 min</em></div>
+</div><button class="btn dl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Baixar material da aula</button></aside>
+</div></div>
+<div class="view" id="certs"><div class="pg"><h1>Certificados</h1><p>Emitidos ao concluir cada trilha. Válidos como formação continuada.</p><div class="certs">
+<div class="cert"><img class="wm" src="sym_line_navy.png" alt=""><div class="hd"><img src="sym_color.png" alt="">NeuroEduca <span>360</span></div><h3>Comunicação alternativa na escola</h3><div class="k"></div><p>Carla Souza concluiu a trilha com carga horária de 30 horas.</p><div class="ft"><span>Emitido em 02/12/2026</span><button class="btn">Baixar PDF</button></div></div>
+<div class="cert"><img class="wm" src="sym_line_navy.png" alt=""><div class="hd"><img src="sym_color.png" alt="">NeuroEduca <span>360</span></div><h3>Inclusão escolar: fundamentos</h3><div class="k"></div><p>Carla Souza concluiu a trilha com carga horária de 20 horas.</p><div class="ft"><span>Emitido em 10/11/2026</span><button class="btn">Baixar PDF</button></div></div>
+<div class="cert lock"><h3>Autismo na sala de aula</h3><div class="k"></div><p>Conclua as 19 aulas para liberar. Você está em 68%.</p><div class="ft"><span style="color:var(--mist)">40 horas</span><button class="btn" data-go="aula">Continuar</button></div></div>
+</div></div></div>
+</main>
+<script>
+const T=[['p2','Trilha 1','Autismo','na sala de aula',68],['p3','Trilha 2','TDAH','atenção e rotina',22],['p4','Trilha 3','Dislexia','e alfabetização',0],['p5','Trilha 4','Altas','habilidades',0],['p6','Trilha 5','Comunicação','alternativa',100],['p7','Trilha 6','Tecnologia','assistiva',0],['p8','Trilha 7','Família','e escola juntas',0],['p1','Trilha 8','Regulação','emocional',0]];
+document.getElementById('trilhas').innerHTML=T.map(t=>`<div class="cv" data-go="aula"><img src="${t[0]}.jpg" alt=""><span class="lk">${t[4]===100?'Concluída':t[4]?t[4]+'%':'Nova'}</span><div class="tx"><small>${t[1]}</small><b>${t[2]}<span>${t[3]}</span></b><div class="pb"><i style="width:${t[4]}%"></i></div></div></div>`).join('');
+function go(v,s){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v&&!a.dataset.s));scrollTo(0,0);if(s)document.getElementById(s).scrollIntoView()}
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);const a=e.target.closest('nav a');if(a){go(a.dataset.v,a.dataset.s);if(a.dataset.s)a.classList.add('on')}});
+</script></body></html>
