@@ -1,0 +1,199 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071A3D"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon192.png">
+<title>NeuroEduca 360</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#071A3D;--card:#0E2550;--navy:#0B2E6B;--blue:#1E6BFF;--sky:#7FB0FF;--mist:#C9D6F2;--coral:#FF6B4A;--line:rgba(255,255,255,.1);--ok:#22C55E}
+html,body{background:var(--bg);color:#fff;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased}
+body{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3,b.m,.m{font-family:Montserrat,sans-serif;letter-spacing:-.01em}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.scr{display:none;padding:calc(env(safe-area-inset-top) + 18px) 18px 24px;animation:in .25s ease}.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.hd{display:flex;align-items:center;justify-content:space-between}
+.hd .b{display:flex;align-items:center;gap:9px;font-family:Montserrat;font-weight:600;font-size:16px}.hd .b img{width:30px}.hd .b span{font-weight:400;color:var(--sky)}
+.av{width:38px;height:38px;border-radius:50%;background:#FFE3DC;color:#B4432A;display:grid;place-items:center;font-weight:600;font-size:13px}
+.hi{font-family:Montserrat;font-weight:600;font-size:26px;margin-top:22px;line-height:1.15}.hi span{font-weight:300;color:var(--mist);display:block;font-size:18px;margin-top:4px}
+.k{width:38px;height:4px;border-radius:2px;background:var(--coral);margin-top:12px}
+.hero{margin-top:20px;border-radius:22px;overflow:hidden;position:relative;height:250px;background:var(--navy)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 12%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,61,0) 25%,rgba(7,26,61,.96) 85%)}
+.hero .t{position:absolute;left:18px;right:18px;bottom:16px;z-index:2}
+.chip{display:inline-block;font-size:12px;font-weight:600;color:var(--sky);background:rgba(30,107,255,.18);border-radius:6px;padding:4px 9px}
+.hero h3{font-size:22px;font-weight:600;margin-top:8px}.hero p{font-size:13px;color:var(--mist);margin-top:3px}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:12px}.bar i{display:block;height:100%;border-radius:3px;background:#fff}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:15px;font-family:Montserrat;font-weight:600;font-size:15px;color:#fff;background:var(--blue);cursor:pointer;text-decoration:none}
+.btn.g{background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.btn.c{background:var(--coral)}
+.row{display:flex;gap:10px;margin-top:12px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-top:28px}.sh h2{font-size:18px;font-weight:600}.sh a{font-size:13px;color:var(--sky);font-weight:600}
+.rail{display:flex;gap:12px;overflow-x:auto;margin:14px -18px 0;padding:0 18px;scrollbar-width:none;scroll-snap-type:x mandatory}.rail::-webkit-scrollbar{display:none}
+.cv{flex:0 0 136px;height:210px;border-radius:14px;overflow:hidden;position:relative;scroll-snap-align:start;cursor:pointer}
+.cv img{width:100%;height:100%;object-fit:cover;object-position:center 10%}.cv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,61,0) 40%,#071A3D 95%)}
+.cv div{position:absolute;left:10px;right:10px;bottom:10px;z-index:2}.cv small{font-size:10px;color:var(--sky);font-weight:600}.cv b{display:block;font-family:Montserrat;font-weight:600;font-size:14px;line-height:1.15;margin-top:2px}
+.cv .pb{height:3px;background:rgba(255,255,255,.2);margin-top:7px;border-radius:2px}.cv .pb i{display:block;height:100%;background:var(--blue);border-radius:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}
+.li{display:flex;gap:14px;align-items:center}
+.li .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none}
+.li b{font-size:15px;display:block}.li small{font-size:13px;color:var(--mist)}
+.li .go{margin-left:auto;color:var(--sky)}
+.sos{background:linear-gradient(135deg,#FF6B4A,#E5533A);border:0;display:flex;align-items:center;gap:14px;cursor:pointer}
+.sos b{font-family:Montserrat;font-size:17px;display:block}.sos small{color:#FFE3DC;font-size:13px;display:block;margin-top:2px}
+.tabs{z-index:20;position:fixed;left:0;right:0;bottom:0;background:rgba(6,21,50,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center}
+.tabs div{display:flex;max-width:480px;width:100%}
+.tabs button{flex:1;background:none;border:0;color:#8CA0C8;font:500 11px Inter;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;cursor:pointer}
+.tabs button.on{color:#fff}.tabs button.on .ic{color:var(--blue)}
+.tabs button.sosb .ic{color:var(--coral)}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px;margin-top:18px}.seg button{flex:1;border:0;background:none;color:var(--mist);font:600 13px Inter;padding:9px;border-radius:9px;cursor:pointer}.seg button.on{background:var(--blue);color:#fff}
+.mod{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.mod:first-child{border:0}
+.mod .s{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;border:1.5px solid rgba(255,255,255,.3);flex:none}
+.mod.d .s{background:var(--ok);border-color:var(--ok)}.mod.c .s{background:var(--blue);border-color:var(--blue)}
+.mod em{margin-left:auto;font-style:normal;font-size:12px;color:var(--sky)}
+.stat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.st b{font-family:Montserrat;font-weight:700;font-size:28px;display:block}.st p{font-size:13px;color:var(--mist);margin-top:4px;line-height:1.4}.st a{font-size:11px;color:var(--sky);display:block;margin-top:8px;text-decoration:none}
+.tag{font-size:11px;font-weight:600;border-radius:20px;padding:3px 9px}
+.num{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:10px;text-decoration:none;color:#fff}
+.num .n{font-family:Montserrat;font-weight:700;font-size:26px;width:68px;text-align:center;color:#fff;border-radius:12px;padding:8px 0}
+.num b{font-size:15px;display:block}.num small{font-size:12.5px;color:var(--mist);line-height:1.35;display:block;margin-top:2px}
+.num .call{margin-left:auto;width:42px;height:42px;border-radius:50%;background:var(--ok);display:grid;place-items:center;flex:none}
+.steps{counter-reset:s;margin-top:6px}
+.step{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}.step:first-child{border:0}
+.step:before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font:700 14px Montserrat;display:grid;place-items:center;flex:none}
+.step b{font-size:15px}.step p{font-size:13.5px;color:var(--mist);line-height:1.5;margin-top:3px}
+.ct{display:flex;gap:10px;margin-top:10px}.ct input{flex:1;background:#071A3D;border:1px solid var(--line);color:#fff;border-radius:12px;padding:13px;font:15px Inter}.ct input:focus{outline:2px solid var(--blue)}
+.ct button{border:0;border-radius:12px;background:var(--blue);color:#fff;font:600 14px Montserrat;padding:0 16px}
+.note{font-size:12px;color:#8CA0C8;line-height:1.5;margin-top:14px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:50}.sheet.on{display:flex}
+.sheet>div{background:#0B1F46;border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:88vh;overflow:auto;padding:22px 18px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.grab{width:40px;height:5px;border-radius:3px;background:rgba(255,255,255,.25);margin:0 auto 16px}
+.prof{display:flex;gap:14px;align-items:center;margin-top:22px}.prof .av{width:62px;height:62px;font-size:20px}
+.cert{background:#fff;color:#141A2E;border-radius:16px;padding:18px;margin-top:12px;position:relative;overflow:hidden}
+.cert b{font-family:Montserrat;color:#0B2E6B;font-size:16px}.cert small{color:#5B6478;font-size:12.5px;display:block;margin-top:4px}.cert img{position:absolute;right:-20px;bottom:-24px;width:110px;opacity:.08;filter:brightness(0)}
+.ach{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.ach div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 8px;text-align:center}.ach b{font-family:Montserrat;font-size:22px;display:block}.ach small{font-size:11.5px;color:var(--mist)}
+</style></head><body>
+
+<!-- INICIO -->
+<section class="scr on" id="inicio">
+<div class="hd"><div class="b"><img src="sym_line_white.png" alt="">NeuroEduca <span>360</span></div><div class="av">CS</div></div>
+<h1 class="hi">Bom dia, Carla<span>Sua turma agradece cada aula.</span></h1><div class="k"></div>
+<div class="hero" data-open="aula"><img src="p2.jpg" alt=""><div class="t"><span class="chip">Continue de onde parou</span><h3>Autismo na sala de aula</h3><p>Módulo 3 · Rotina visual e previsibilidade</p><div class="bar"><i style="width:68%"></i></div></div></div>
+<div class="row"><button class="btn" data-open="aula"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Continuar</button><button class="btn g" data-tab="trilhas">Trilhas</button></div>
+<div class="card sos" data-tab="apoio"><svg class="ic" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg><div><b>Crise em sala?</b><small>Protocolo passo a passo e números de emergência</small></div><svg class="ic go" viewBox="0 0 24 24" style="margin-left:auto;color:#fff"><path d="M9 6l6 6-6 6"/></svg></div>
+<div class="sh"><h2>Suas trilhas</h2><a data-tab="trilhas">Ver todas</a></div>
+<div class="rail" id="railHome"></div>
+<div class="sh"><h2>Do Observatório</h2><a data-tab="obs">Abrir</a></div>
+<div class="card li" data-tab="obs"><div class="ico" style="background:rgba(30,107,255,.18);color:var(--sky)"><svg class="ic" viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><div><b>1 em cada 31 crianças</b><small>tem diagnóstico de autismo aos 8 anos nos EUA</small></div><svg class="ic go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+<div class="sh"><h2>Ao vivo esta semana</h2></div>
+<div class="card li"><div class="ico" style="background:rgba(255,107,74,.16);color:var(--coral);flex-direction:column;font-family:Montserrat"><small style="font-size:9px;color:var(--coral);font-weight:700">QUI</small><b style="font-size:17px;line-height:1">19</b></div><div><b>Estratégias inclusivas na alfabetização</b><small>19h · Dra. Ana Lima</small></div></div>
+</section>
+
+<!-- TRILHAS -->
+<section class="scr" id="trilhas">
+<h1 class="hi">Trilhas<span>Formação continuada com certificado.</span></h1><div class="k"></div>
+<div class="seg"><button class="on" data-f="all">Todas</button><button data-f="and">Em andamento</button><button data-f="done">Concluídas</button></div>
+<div id="lista"></div>
+</section>
+
+<!-- OBSERVATORIO -->
+<section class="scr" id="obs">
+<h1 class="hi">Observatório<span>Dados e pesquisa para decidir em sala.</span></h1><div class="k"></div>
+<div class="stat">
+<div class="st"><b style="color:var(--sky)">1 em 31</b><p>crianças de 8 anos com diagnóstico de autismo nos EUA (2022).</p><a href="https://www.cdc.gov/mmwr/volumes/74/ss/ss7402a1.htm" target="_blank" rel="noopener">CDC · MMWR 2025 ↗</a></div>
+<div class="st"><b style="color:var(--coral)">2,4 mi</b><p>pessoas com diagnóstico de autismo no Brasil.</p><a href="https://agenciadenoticias.ibge.gov.br/" target="_blank" rel="noopener">IBGE · Censo 2022 ↗</a></div>
+</div>
+<div class="sh"><h2>Guias rápidos</h2></div>
+<div id="guias"></div>
+<p class="note">Os números têm fonte aberta para conferir. Conteúdo produzido pelo Observatório do Instituto Sallva.</p>
+</section>
+
+<!-- APOIO / SOS -->
+<section class="scr" id="apoio">
+<h1 class="hi">Apoio em sala<span>Calma primeiro. Siga os passos.</span></h1><div class="k"></div>
+<div class="card"><h3 class="m" style="font-size:17px">Crise sensorial ou emocional</h3>
+<div class="steps">
+<div class="step"><div><b>Garanta a segurança</b><p>Afaste objetos que possam machucar e abra espaço. Não segure a criança, a não ser para evitar um risco imediato.</p></div></div>
+<div class="step"><div><b>Reduza estímulos</b><p>Baixe a voz, diminua luz e barulho. Leve a turma para outra atividade com um colega adulto, se possível.</p></div></div>
+<div class="step"><div><b>Fale pouco e devagar</b><p>Frases curtas, tom calmo. Ofereça o cantinho da calma ou o objeto de regulação combinado.</p></div></div>
+<div class="step"><div><b>Espere passar</b><p>Fique por perto, sem cobrar. A conversa sobre o que aconteceu fica para depois.</p></div></div>
+<div class="step"><div><b>Registre e avise</b><p>Anote o horário, o que veio antes e o que ajudou. Comunique a coordenação e a família.</p></div></div>
+</div></div>
+<div class="sh"><h2>Números de emergência</h2></div>
+<a class="num" href="tel:192"><span class="n" style="background:#E5533A">192</span><div><b>SAMU</b><small>Emergência médica, desmaio, convulsão, ferimento</small></div><span class="call"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
+<a class="num" href="tel:193"><span class="n" style="background:#C2410C">193</span><div><b>Bombeiros</b><small>Incêndio, resgate, intoxicação</small></div><span class="call"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
+<a class="num" href="tel:190"><span class="n" style="background:#1E3A8A">190</span><div><b>Polícia Militar</b><small>Violência acontecendo agora</small></div><span class="call"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
+<a class="num" href="tel:100"><span class="n" style="background:var(--blue)">100</span><div><b>Disque Direitos Humanos</b><small>Denúncia de violação de direitos de criança. Gratuito e anônimo, 24h</small></div><span class="call"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
+<a class="num" href="tel:188"><span class="n" style="background:#0F8A7E">188</span><div><b>CVV</b><small>Apoio emocional, 24h, gratuito</small></div><span class="call"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
+<a class="num" href="tel:180"><span class="n" style="background:#6D3FE0">180</span><div><b>Central da Mulher</b><small>Violência contra meninas e mulheres</small></div><span class="call"><svg class="ic" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span></a>
+<div class="card"><b class="m" style="font-size:15px">Conselho Tutelar da sua cidade</b><p style="font-size:13px;color:var(--mist);margin-top:4px">O número muda de cidade para cidade. Salve o da sua escola aqui.</p>
+<div class="ct"><input id="ctn" inputmode="tel" placeholder="(00) 0000-0000" aria-label="Telefone do Conselho Tutelar"><button id="cts">Salvar</button></div>
+<a class="btn g" id="ctc" style="display:none;margin-top:10px">Ligar para o Conselho Tutelar</a></div>
+<p class="note">Em risco de vida, ligue primeiro para o 192. Este app orienta, não substitui o protocolo da sua escola.</p>
+</section>
+
+<!-- PERFIL -->
+<section class="scr" id="perfil">
+<div class="prof"><div class="av">CS</div><div><h2 class="m" style="font-size:20px">Carla Souza</h2><small style="color:var(--sky)">Professora · E.M. Monteiro Lobato</small></div></div>
+<div class="ach"><div><b>16h</b><small>estudadas</small></div><div><b>2</b><small>certificados</small></div><div><b>7</b><small>dias seguidos</small></div></div>
+<div class="sh"><h2>Certificados</h2></div>
+<div class="cert"><img src="sym_line_white.png" alt=""><b>Comunicação alternativa na escola</b><small>30 horas · emitido em 02/12/2026</small></div>
+<div class="cert"><img src="sym_line_white.png" alt=""><b>Inclusão escolar: fundamentos</b><small>20 horas · emitido em 10/11/2026</small></div>
+<div class="sh"><h2>Conta</h2></div>
+<div class="card li"><div class="ico" style="background:rgba(30,107,255,.18);color:var(--sky)"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div><div><b>Lembrete de estudo</b><small>Todos os dias às 20h</small></div></div>
+<div class="card li" onclick="location.href='../plataforma/'"><div class="ico" style="background:rgba(30,107,255,.18);color:var(--sky)"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div><b>Abrir no computador</b><small>Área de membros completa</small></div><svg class="ic go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>
+</section>
+
+<!-- AULA SHEET -->
+<div class="sheet" id="aula"><div><div class="grab"></div>
+<div style="border-radius:16px;overflow:hidden;position:relative;aspect-ratio:16/9"><img src="p1.jpg" alt="" style="width:100%;height:100%;object-fit:cover;object-position:center 15%"><span style="position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:#0B2E6B"><svg class="ic" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></span></div>
+<h2 class="m" style="font-size:20px;margin-top:16px">Rotina visual e previsibilidade</h2><p style="font-size:13px;color:var(--mist);margin-top:4px">Módulo 3, aula 4 · 19 min</p>
+<div class="card" style="margin-top:16px">
+<div class="mod d"><span class="s">✓</span>Ambiente e estímulos<em>14 min</em></div>
+<div class="mod d"><span class="s">✓</span>Combinados da turma<em>16 min</em></div>
+<div class="mod d"><span class="s">✓</span>Transições sem crise<em>18 min</em></div>
+<div class="mod c"><span class="s">4</span>Rotina visual<em>19 min</em></div>
+<div class="mod"><span class="s">5</span>Cantinho da calma<em>15 min</em></div>
+</div>
+<div class="row"><button class="btn g"><svg class="ic" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Material</button><button class="btn" data-close>Concluir aula</button></div>
+</div></div>
+
+<!-- GUIA SHEET -->
+<div class="sheet" id="guia"><div><div class="grab"></div><div id="guiaBody"></div><button class="btn g" data-close style="margin-top:18px">Fechar</button></div></div>
+
+<nav class="tabs"><div>
+<button class="on" data-tab="inicio"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+<button data-tab="trilhas"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Trilhas</button>
+<button data-tab="obs"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg>Observatório</button>
+<button class="sosb" data-tab="apoio"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Apoio</button>
+<button data-tab="perfil"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Perfil</button>
+</div></nav>
+
+<script>
+const T=[['p2','Autismo na sala de aula',19,68],['p3','TDAH: atenção e rotina',14,22],['p4','Dislexia e alfabetização',12,0],['p5','Altas habilidades',10,0],['p6','Comunicação alternativa',13,100],['p8','Família e escola juntas',9,0]];
+const cv=t=>`<div class="cv" data-open="aula"><img src="${t[0]}.jpg" alt=""><div><small>${t[2]} aulas</small><b>${t[1]}</b><div class="pb"><i style="width:${t[3]}%"></i></div></div></div>`;
+railHome.innerHTML=T.filter(t=>t[3]<100).map(cv).join('');
+function lista(f){lista_.innerHTML=T.filter(t=>f==='all'||(f==='and'&&t[3]>0&&t[3]<100)||(f==='done'&&t[3]===100)).map(t=>`<div class="card li" data-open="aula"><img src="${t[0]}.jpg" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover;object-position:center 10%"><div style="flex:1"><b>${t[1]}</b><small>${t[2]} aulas · ${t[3]===100?'concluída':t[3]?t[3]+'%':'nova'}</small><div class="bar" style="margin-top:8px;background:rgba(255,255,255,.1)"><i style="width:${t[3]}%;background:${t[3]===100?'var(--ok)':'var(--blue)'}"></i></div></div></div>`).join('')}
+const lista_=document.getElementById('lista');lista('all');
+const G=[['Sinais de sobrecarga sensorial','Antes da crise','#FF6B4A',['Tapar os ouvidos ou os olhos','Balançar o corpo ou andar de um lado para o outro','Irritação repentina com barulho, luz ou toque','Fuga da sala ou recusa de tarefa'],'Ao notar dois ou mais sinais, ofereça uma pausa antes da crise começar.'],
+['Adaptar uma atividade em 5 minutos','Planejamento','#1E6BFF',['Divida a tarefa em partes curtas e numeradas','Troque texto longo por imagem e palavra-chave','Dê um exemplo pronto do resultado esperado','Combine o tempo com um relógio visível'],'Comece pela parte que o aluno já domina.'],
+['Conversa com a família','Comunicação','#0F8A7E',['Comece pelo que o aluno faz bem','Descreva fatos, sem rótulos ou diagnósticos','Pergunte o que funciona em casa','Combine um próximo passo com data'],'Escola não diagnostica: oriente a busca por avaliação com profissional de saúde.'],
+['Quando acionar a rede de proteção','Proteção','#6D3FE0',['Marcas de violência ou relato da criança','Faltas repetidas sem justificativa','Sinais de negligência com saúde ou higiene','Suspeita de violência autoprovocada'],'Avise a direção e o Conselho Tutelar. Em risco imediato, ligue 190 ou 192.']];
+guias.innerHTML=G.map((g,i)=>`<div class="card li" data-guia="${i}"><div class="ico" style="background:${g[2]}22;color:${g[2]}"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg></div><div><b>${g[0]}</b><small>${g[1]}</small></div><svg class="ic go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></div>`).join('');
+function tab(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));scrollTo(0,0)}
+function sheet(id,on){document.getElementById(id).classList.toggle('on',on)}
+document.addEventListener('click',e=>{const t=e.target;
+ const tb=t.closest('[data-tab]'); if(tb){tab(tb.dataset.tab);return}
+ const op=t.closest('[data-open]'); if(op){sheet(op.dataset.open,true);return}
+ const gu=t.closest('[data-guia]'); if(gu){const g=G[gu.dataset.guia];guiaBody.innerHTML=`<span class="tag" style="background:${g[2]}33;color:#fff">${g[1]}</span><h2 class="m" style="font-size:21px;margin-top:12px">${g[0]}</h2><div class="k"></div><div class="card">${g[3].map((x,i)=>`<div class="mod"><span class="s" style="background:${g[2]};border-color:${g[2]}">${i+1}</span>${x}</div>`).join('')}</div><p style="font-size:14px;color:var(--mist);line-height:1.55;margin-top:14px">${g[4]}</p>`;sheet('guia',true);return}
+ if(t.closest('[data-close]')||t.classList.contains('sheet')){document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on'))}
+ const f=t.closest('[data-f]'); if(f){document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===f));lista(f.dataset.f)}
+});
+function ctShow(v){if(v){ctc.style.display='flex';ctc.href='tel:'+v.replace(/\D/g,'');ctn.value=v}}
+try{ctShow(localStorage.getItem('ne_ct'))}catch(e){}
+cts.onclick=()=>{const v=ctn.value.trim();if(!v)return;try{localStorage.setItem('ne_ct',v)}catch(e){}ctShow(v);cts.textContent='Salvo'};
+</script></body></html>
